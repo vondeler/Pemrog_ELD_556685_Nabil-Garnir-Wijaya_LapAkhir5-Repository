@@ -67,10 +67,8 @@ int main ()
     {
         for (l=0;l<3;l++)
         {
-        
             cout<<"Masukan Anggota Matrix Baris ke-"<<(i+1)<<" "<<"Kolom ke-"<<(l+1)<<": ";
             cin>>matrix[i][l];
-
         }
     }
     cout<<setw(10);  
@@ -101,24 +99,20 @@ int main ()
     {
         for (l=0;l<3;l++)
         {
-        	if (i==1){
-			minor[i][l]= -1*minor[i][l];
-        	}
-        	if (l==1)
-        	{
-        		minor[i][l]= -1*minor[i][l];
-			}
+            minor[i][l]=((pow(-1,i+l))*minor[i][l]);
 			cout<<minor[i][l]<<setw(10);
         }
         cout<<endl<<endl<<endl;
     	}
     cout<<"Matrix Adjoin: "<<endl;
     cout<<setw(10);
+    double inverss[3][3];
     for (i=0;i<3;i++)
     {
        	for (l=0;l<3;l++)
        	{
-   			cout<<minor[l][i]<<setw(10);
+            inverss[i][l] = minor[l][i];
+   			cout<<inverss[i][l]<<setw(10);
         }
         cout<<endl<<endl<<endl;
     }
@@ -138,9 +132,9 @@ int main ()
     {
        	for (l=0;l<3;l++)
        	{
-       		double invers = minor[l][i]/det;
+       		double invers = inverss[i][l]/det;
        		
-   			cout<<fixed<<setprecision(2)<<(invers)<<setw(10);
+   			cout<<setprecision(2)<<(invers)<<setw(10);
         }
         cout<<endl<<endl<<endl;
     }}
@@ -151,10 +145,11 @@ int main ()
        	for (l=0;l<3;l++)
        	{	
    		ostringstream ss;
-        ss << (int)minor[l][i] << "/" << (int)det;
+        ss << (int)inverss [i][l] << "/" << (int)det;
         cout<<setw(10)<<ss.str();
         }
         cout<<endl<<endl<<endl;
     }
+    system ("pause");
     return 0;
 }
