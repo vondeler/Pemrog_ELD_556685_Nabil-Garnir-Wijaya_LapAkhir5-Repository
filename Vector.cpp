@@ -64,24 +64,33 @@ vector<pair<string,int> > data={
 {"pisang",0},
 {"apel",2500},
 {"mangga",3000}};
-
-bersihkan(data);
+cout<<endl;
+cout<<"Data Awal"<<endl;
 for (int i=0; i<data.size(); i++)
 {
-    cout<<data[i].first<<"|"<<data[i].second<<endl;
+    cout<<"Nama Barang: "<<data[i].first<<", Harga: "<<"Rp. "<<data[i].second<<endl;
+}
+cout<<endl;
+bersihkan(data);
+cout<<"Data Setelah Menghapus Harga 0 atau kurang dari 0"<<endl;
+for (int i=0; i<data.size(); i++)
+{
+    cout<<"Nama Barang: "<<data[i].first<<", Harga: "<<"Rp. "<<data[i].second<<endl;
 }
 cout<<endl;
 hapusduplikat(data);
+cout<<"Data Setelah Menghapus Duplikat dan Mengambil Data Terakhir Item"<<endl;
 for (int i=0; i<data.size(); i++)
 {
-    cout<<data[i].first<<"|"<<data[i].second<<endl;
+    cout<<"Nama Barang: "<<data[i].first<<", Harga: "<<"Rp. "<<data[i].second<<endl;
 }
 cout<<endl;
 ringkasan(data, jumlahunik,mx,mn,mean);
-cout<<"Jumlah Unik: "<<jumlahunik<<endl;
-cout<<"Nilai Max: "<<mx<<endl;
-cout<<"Nilai Min: "<<mn<<endl;
-cout<<"Nilai Rata Rata: "<<mean<<endl;
+cout<<"Ringkasan Transaksi"<<endl;
+cout<<"Jumlah Item: "<<jumlahunik<<endl;
+cout<<"Harga Item Max: "<<"Rp. "<<mx<<endl;
+cout<<"Harga Item Min: "<<"Rp. "<<mn<<endl;
+cout<<"Harga Rata Rata: "<<"Rp. "<<mean<<endl;
 system ("pause");
-//return 0;
+return 0;
 }
